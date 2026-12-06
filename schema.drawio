@@ -1,4 +1,4 @@
-<?xml version="1.0" ?><mxfile host="Electron" agent="dsh" pages="3">
+<?xml version="1.0" ?><mxfile host="Electron" agent="dsh" pages="5">
   <diagram id="1-sharding" name="1-sharding">
     <mxGraphModel dx="1622" dy="1245" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1270" math="0" shadow="0">
       <root>
@@ -289,6 +289,355 @@
         </mxCell>
         <mxCell id="cache-edge" edge="1" parent="1" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cache-redis" value="кеш">
           <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="4-gateway" name="4-gateway">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="1280" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="4-gateway-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;" value="Страница 4. Горизонтальное масштабирование: API Gateway и Consul" vertex="1">
+          <mxGeometry height="30" width="1250" x="40" y="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-2" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Задание 5. Три инстанса приложения за API Gateway, Consul хранит адреса живых инстансов, чтобы шлюз балансировал только по живым." vertex="1">
+          <mxGeometry height="45" width="1250" x="40" y="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Пользователь" vertex="1">
+          <mxGeometry height="60" width="130" x="80" y="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="ikbUUz7e_z-3CCOxY2GC-1" edge="1" parent="1" source="4-gateway-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="4-gateway-10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="API Gateway&lt;br&gt;(APISIX)" vertex="1">
+          <mxGeometry height="80" width="150" x="70" y="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="инстансы приложения, 3 штуки" vertex="1">
+          <mxGeometry height="400" width="220" x="270" y="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="pymongo-api-1&lt;br&gt;8080" vertex="1">
+          <mxGeometry height="85" width="180" x="290" y="460" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="pymongo-api-2&lt;br&gt;8080" vertex="1">
+          <mxGeometry height="85" width="180" x="290" y="570" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="pymongo-api-3&lt;br&gt;8080" vertex="1">
+          <mxGeometry height="85" width="180" x="290" y="680" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-9" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="redis&lt;br&gt;6379" vertex="1">
+          <mxGeometry height="90" width="150" x="480" y="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="Consul: 3 сервера, каталог живых инстансов" vertex="1">
+          <mxGeometry height="160" width="400" x="50" y="1035" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#808080;fontSize=11;" value="consul1&lt;br&gt;8300" vertex="1">
+          <mxGeometry height="70" width="120" x="35" y="1060" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#808080;fontSize=11;" value="consul2&lt;br&gt;8300" vertex="1">
+          <mxGeometry height="70" width="120" x="165" y="1060" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#808080;fontSize=11;" value="consul3&lt;br&gt;8300" vertex="1">
+          <mxGeometry height="70" width="120" x="295" y="1060" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="роутеры mongos (3)" vertex="1">
+          <mxGeometry height="380" width="220" x="640" y="430" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="mongos1&lt;br&gt;27020" vertex="1">
+          <mxGeometry height="80" width="180" x="660" y="475" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="mongos2&lt;br&gt;27020" vertex="1">
+          <mxGeometry height="80" width="180" x="660" y="585" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="mongos3&lt;br&gt;27020" vertex="1">
+          <mxGeometry height="80" width="180" x="660" y="695" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="серверы конфигурации, реплика-сет config_server" vertex="1">
+          <mxGeometry height="170" width="520" x="490" y="1030" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-19" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="configSrv1&lt;br&gt;27017" vertex="1">
+          <mxGeometry height="90" width="150" x="505" y="1075" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-20" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="configSrv2&lt;br&gt;27017" vertex="1">
+          <mxGeometry height="90" width="150" x="670" y="1075" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-21" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="configSrv3&lt;br&gt;27017" vertex="1">
+          <mxGeometry height="90" width="150" x="835" y="1075" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="шард shard1: реплика-сет из 3 узлов" vertex="1">
+          <mxGeometry height="400" width="280" x="1060" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-23" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard1-1&lt;br&gt;27018" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-24" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard1-2&lt;br&gt;27018" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-25" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard1-3&lt;br&gt;27018" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="440" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="шард shard2: реплика-сет из 3 узлов" vertex="1">
+          <mxGeometry height="400" width="280" x="1060" y="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-27" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard2-1&lt;br&gt;27019" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="660" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-28" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard2-2&lt;br&gt;27019" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="770" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-29" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard2-3&lt;br&gt;27019" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="880" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-30" edge="1" parent="1" source="4-gateway-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-4" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-31" edge="1" parent="1" source="4-gateway-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-5" value="балансировка">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-32" edge="1" parent="1" source="4-gateway-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-9" value="кеш">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-33" edge="1" parent="1" source="4-gateway-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-10" value="регистрация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-34" edge="1" parent="1" source="4-gateway-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-12" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-35" edge="1" parent="1" source="4-gateway-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-13" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-36" edge="1" parent="1" source="4-gateway-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-14" value="запросы">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-37" edge="1" parent="1" source="4-gateway-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-18" value="метаданные">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-38" edge="1" parent="1" source="4-gateway-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-22" value="запросы">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-39" edge="1" parent="1" source="4-gateway-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="4-gateway-26" value="запросы">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-40" edge="1" parent="1" source="4-gateway-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-20" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-41" edge="1" parent="1" source="4-gateway-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-21" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-42" edge="1" parent="1" source="4-gateway-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-24" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-43" edge="1" parent="1" source="4-gateway-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-25" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-44" edge="1" parent="1" source="4-gateway-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-28" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-45" edge="1" parent="1" source="4-gateway-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="4-gateway-29" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4-gateway-46" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Пока шлюз балансирует по живым инстансам из Consul, перезапуск одного инстанса не роняет сайт." vertex="1">
+          <mxGeometry height="60" width="1250" x="40" y="1200" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="5-cdn" name="5-cdn">
+    <mxGraphModel dx="2174" dy="1668" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="5-cdn-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;" value="Страница 5. Итоговый вариант: CDN в регионах и весь стенд" vertex="1">
+          <mxGeometry height="30" width="1250" x="40" y="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-2" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Задания 1, 5 и 6 в одном виде. Статика уходит в CDN, динамика идет через шлюз к инстансам приложения. Эту страницу смотрит ревьюер." vertex="1">
+          <mxGeometry height="45" width="1250" x="40" y="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Пользователи&lt;br&gt;Москва" vertex="1">
+          <mxGeometry height="55" width="170" x="40" y="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Пользователи&lt;br&gt;Санкт-Петербург" vertex="1">
+          <mxGeometry height="55" width="170" x="230" y="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Пользователи&lt;br&gt;Екатеринбург" vertex="1">
+          <mxGeometry height="55" width="170" x="420" y="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Пользователи&lt;br&gt;Новосибирск" vertex="1">
+          <mxGeometry height="55" width="170" x="610" y="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=bottom;align=center;spacingBottom=2;fontSize=11;fontColor=#666666;" value="CDN: точки присутствия в регионах" vertex="1">
+          <mxGeometry height="115" width="770" x="25" y="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8ff;strokeColor=#6c8ebf;fontSize=11;" value="CDN&lt;br&gt;Москва" vertex="1">
+          <mxGeometry height="60" width="170" x="40" y="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8ff;strokeColor=#6c8ebf;fontSize=11;" value="CDN&lt;br&gt;Санкт-Петербург" vertex="1">
+          <mxGeometry height="60" width="170" x="230" y="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8ff;strokeColor=#6c8ebf;fontSize=11;" value="CDN&lt;br&gt;Екатеринбург" vertex="1">
+          <mxGeometry height="60" width="170" x="420" y="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8ff;strokeColor=#6c8ebf;fontSize=11;" value="CDN&lt;br&gt;Новосибирск" vertex="1">
+          <mxGeometry height="60" width="170" x="610" y="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8ff;strokeColor=#6c8ebf;fontSize=11;" value="GeoDNS: выбирает ближайшую точку по адресу клиента" vertex="1">
+          <mxGeometry height="40" width="500" x="40" y="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Источник статики&lt;br&gt;(витрина магазина)" vertex="1">
+          <mxGeometry height="60" width="210" x="900" y="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-14" edge="1" parent="1" source="5-cdn-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-8" value="статика">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-15" edge="1" parent="1" source="5-cdn-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-9" value="статика">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-16" edge="1" parent="1" source="5-cdn-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-10" value="статика">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-17" edge="1" parent="1" source="5-cdn-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-11" value="статика">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-18" edge="1" parent="1" source="5-cdn-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-7" value="ближайшая точка">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-19" edge="1" parent="1" source="5-cdn-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-13" value="cache miss">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Пользователь" vertex="1">
+          <mxGeometry height="60" width="130" x="80" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="wxb7pz72lZH6kkRpasc5-1" edge="1" parent="1" source="5-cdn-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="5-cdn-27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="API Gateway&lt;br&gt;(APISIX)" vertex="1">
+          <mxGeometry height="80" width="150" x="65" y="590" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="инстансы приложения, 3 штуки" vertex="1">
+          <mxGeometry height="400" width="220" x="250" y="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="pymongo-api-1&lt;br&gt;8080" vertex="1">
+          <mxGeometry height="85" width="180" x="270" y="840" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="pymongo-api-2&lt;br&gt;8080" vertex="1">
+          <mxGeometry height="85" width="180" x="270" y="950" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="pymongo-api-3&lt;br&gt;8080" vertex="1">
+          <mxGeometry height="85" width="180" x="270" y="1060" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-26" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="redis&lt;br&gt;6379" vertex="1">
+          <mxGeometry height="90" width="150" x="510" y="510" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="Consul: 3 сервера, каталог живых инстансов" vertex="1">
+          <mxGeometry height="160" width="400" x="50" y="1415" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#808080;fontSize=11;" value="consul1&lt;br&gt;8300" vertex="1">
+          <mxGeometry height="70" width="120" x="65" y="1455" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#808080;fontSize=11;" value="consul2&lt;br&gt;8300" vertex="1">
+          <mxGeometry height="70" width="120" x="195" y="1455" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-30" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#808080;fontSize=11;" value="consul3&lt;br&gt;8300" vertex="1">
+          <mxGeometry height="70" width="120" x="325" y="1455" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="роутеры mongos (3)" vertex="1">
+          <mxGeometry height="380" width="220" x="660" y="730" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="mongos1&lt;br&gt;27020" vertex="1">
+          <mxGeometry height="80" width="180" x="680" y="775" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="mongos2&lt;br&gt;27020" vertex="1">
+          <mxGeometry height="80" width="180" x="680" y="885" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="mongos3&lt;br&gt;27020" vertex="1">
+          <mxGeometry height="80" width="180" x="680" y="995" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="серверы конфигурации, реплика-сет config_server" vertex="1">
+          <mxGeometry height="170" width="520" x="510" y="1410" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-36" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="configSrv1&lt;br&gt;27017" vertex="1">
+          <mxGeometry height="90" width="150" x="525" y="1455" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-37" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="configSrv2&lt;br&gt;27017" vertex="1">
+          <mxGeometry height="90" width="150" x="690" y="1455" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-38" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="configSrv3&lt;br&gt;27017" vertex="1">
+          <mxGeometry height="90" width="150" x="855" y="1455" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-39" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="шард shard1: реплика-сет из 3 узлов" vertex="1">
+          <mxGeometry height="400" width="280" x="1060" y="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-40" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard1-1&lt;br&gt;27018" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="560" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-41" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard1-2&lt;br&gt;27018" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="670" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-42" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard1-3&lt;br&gt;27018" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="780" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-43" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9a9a9a;verticalAlign=top;align=center;spacingLeft=8;spacingTop=2;fontSize=11;fontColor=#666666;" value="шард shard2: реплика-сет из 3 узлов" vertex="1">
+          <mxGeometry height="400" width="280" x="1060" y="960" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-44" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard2-1&lt;br&gt;27019" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="1000" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-45" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard2-2&lt;br&gt;27019" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="1110" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-46" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="shard2-3&lt;br&gt;27019" vertex="1">
+          <mxGeometry height="90" width="230" x="1085" y="1220" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-47" edge="1" parent="1" source="5-cdn-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-21" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-48" edge="1" parent="1" source="5-cdn-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-22" value="балансировка">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-49" edge="1" parent="1" source="5-cdn-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-26" value="кеш">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-50" edge="1" parent="1" source="5-cdn-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-27" value="регистрация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-51" edge="1" parent="1" source="5-cdn-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-29" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-52" edge="1" parent="1" source="5-cdn-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-30" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-53" edge="1" parent="1" source="5-cdn-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-31" value="запросы">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-54" edge="1" parent="1" source="5-cdn-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-35" value="метаданные">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-55" edge="1" parent="1" source="5-cdn-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-39" value="запросы">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-56" edge="1" parent="1" source="5-cdn-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="5-cdn-43" value="запросы">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-57" edge="1" parent="1" source="5-cdn-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-37" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-58" edge="1" parent="1" source="5-cdn-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-38" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-59" edge="1" parent="1" source="5-cdn-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-41" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-60" edge="1" parent="1" source="5-cdn-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-42" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-61" edge="1" parent="1" source="5-cdn-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-45" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-62" edge="1" parent="1" source="5-cdn-45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" target="5-cdn-46" value="репликация">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="5-cdn-63" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontColor=#555555;" value="Статика (картинки, стили, скрипты) приходит из ближайшей точки CDN. Динамика (HTML и JSON) идет через шлюз к приложению и MongoDB." vertex="1">
+          <mxGeometry height="60" width="1250" x="40" y="1600" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>
