@@ -46,6 +46,7 @@ curl -s -o /dev/null -w 'второй: %{time_total}\n' localhost:8080/helloDoc/
 Счетчики по шардам и состав реплик:
 
 ```bash
+cd sharding-repl-cache
 ./scripts/status.sh
 ```
 

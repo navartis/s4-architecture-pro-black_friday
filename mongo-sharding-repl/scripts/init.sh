@@ -124,9 +124,8 @@ try {
 echo "7/7. Наполнение коллекции"
 mongo_exec mongos1 "$MONGOS_PORT" '
 const target = db.getSiblingDB("somedb").helloDoc;
-if (target.countDocuments({}) === 0) {
-  for (let i = 0; i < 1000; i++) target.insertOne({ age: i, name: "ly" + i });
-}
+const have = target.countDocuments({});
+for (let i = have; i < 1000; i++) target.insertOne({ age: i, name: "ly" + i });
 '
 
 echo

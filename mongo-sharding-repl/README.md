@@ -71,11 +71,12 @@ curl -s localhost:8080/ | python3 -m json.tool
 ```bash
 ./scripts/status.sh
 docker compose stop shard1-1
-docker compose exec -T shard1-2 mongosh --port 27018 --quiet --eval 'db.hello().isWritablePrimary'
+sleep 10
+docker compose exec -T shard1-2 mongosh --port 27018 --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
 docker compose start shard1-1
 ```
 
-Приложение продолжает отвечать на `curl localhost:8080/`: шард остается доступным, пока живы два узла из трех.
+Выборы занимают несколько секунд, и новый primary может оказаться не на `shard1-2`, а на `shard1-3`: поэтому смотрим состав сета, а не конкретный узел. Приложение продолжает отвечать на `curl localhost:8080/`: шард остается доступным, пока живы два узла из трех.
 
 ## Почему приложение смотрит только в `mongos1`
 

@@ -47,6 +47,8 @@ wait_primary() {
 
 echo "1/6. Ждем ноды MongoDB"
 wait_ready configSrv1 "$CONFIG_PORT"
+wait_ready configSrv2 "$CONFIG_PORT"
+wait_ready configSrv3 "$CONFIG_PORT"
 wait_ready shard1-1 "$SHARD1_PORT"
 wait_ready shard2-1 "$SHARD2_PORT"
 
@@ -99,9 +101,8 @@ try {
 echo "6/6. Наполнение коллекции"
 mongo_exec mongos1 "$MONGOS_PORT" '
 const target = db.getSiblingDB("somedb").helloDoc;
-if (target.countDocuments({}) === 0) {
-  for (let i = 0; i < 1000; i++) target.insertOne({ age: i, name: "ly" + i });
-}
+const have = target.countDocuments({});
+for (let i = have; i < 1000; i++) target.insertOne({ age: i, name: "ly" + i });
 '
 
 echo

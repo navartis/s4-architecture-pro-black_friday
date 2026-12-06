@@ -78,11 +78,13 @@ docker compose exec -T redis redis-cli --scan --pattern 'api:cache*'
 
 ```bash
 docker compose stop shard1-1
+sleep 10
 curl -s localhost:8080/
+docker compose exec -T shard1-2 mongosh --port 27018 --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
 docker compose start shard1-1
 ```
 
-Пока живы два узла из трех, шард доступен, приложение отвечает 200.
+Выборы занимают несколько секунд, и новый primary может оказаться не на `shard1-2`, а на `shard1-3`. Пока живы два узла из трех, шард доступен, приложение отвечает 200.
 
 ## Почему приложение смотрит только в `mongos1`
 
